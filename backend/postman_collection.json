@@ -1,0 +1,113 @@
+{
+  "info": {
+    "name": "AI Mock Interview Backend",
+    "description": "API collection for authentication, resume upload, interview generation, answer submission, feedback, and reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alex Mason\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"SuperSecure123\",\n  \"role\": \"candidate\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/auth/register", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "register"] }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"SuperSecure123\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["auth", "login"] }
+      }
+    },
+    {
+      "name": "Upload Resume",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "resume", "type": "file", "src": "/path/to/resume.pdf" }]
+        },
+        "url": { "raw": "http://localhost:5000/resume/upload", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["resume", "upload"] }
+      }
+    },
+    {
+      "name": "Generate Interview",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"role\": \"Frontend Developer\",\n  \"difficulty\": \"mid\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/interview/generate", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["interview", "generate"] }
+      }
+    },
+    {
+      "name": "Start Interview",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"interviewId\": \"{{interviewId}}\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/interview/start", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["interview", "start"] }
+      }
+    },
+    {
+      "name": "Submit Answer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"interviewId\": \"{{interviewId}}\",\n  \"questionId\": \"{{questionId}}\",\n  \"userAnswer\": \"This is my answer to the question.\",\n  \"answerType\": \"text\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/answer/submit", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["answer", "submit"] }
+      }
+    },
+    {
+      "name": "Generate Feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answerId\": \"{{answerId}}\"\n}"
+        },
+        "url": { "raw": "http://localhost:5000/feedback/generate", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["feedback", "generate"] }
+      }
+    },
+    {
+      "name": "Get Report",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:5000/report/{{reportId}}", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["report", "{{reportId}}"] }
+      }
+    }
+  ]
+}

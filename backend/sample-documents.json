@@ -1,0 +1,44 @@
+[
+  {
+    "collection": "users",
+    "document": {
+      "name": "Alex Mason",
+      "email": "alex@example.com",
+      "role": "candidate",
+      "profileImage": "",
+      "createdAt": "2026-06-10T12:00:00.000Z"
+    }
+  },
+  {
+    "collection": "resumes",
+    "document": {
+      "userId": "64de6944a8c75916e852d003",
+      "resumeUrl": "https://res.cloudinary.com/example/raw/upload/v1680000000/ai-mock-interview/resumes/alex-resume.pdf",
+      "originalFileName": "alex-resume.pdf",
+      "createdAt": "2026-06-10T12:02:00.000Z"
+    }
+  },
+  {
+    "collection": "interviews",
+    "document": {
+      "userId": "64de6944a8c75916e852d003",
+      "role": "Frontend Developer",
+      "difficulty": "mid",
+      "questionIds": ["64de6a03a8c75916e852d015", "64de6a04a8c75916e852d016"],
+      "status": "generated",
+      "createdAt": "2026-06-10T12:05:00.000Z"
+    }
+  },
+  {
+    "collection": "feedbacks",
+    "document": {
+      "answerId": "64de6a35a8c75916e852d019",
+      "score": 86,
+      "strengths": ["Clear explanation", "Strong use of examples"],
+      "weaknesses": ["Need more depth on edge cases"],
+      "improvementSuggestions": ["Mention performance trade-offs", "Highlight testing strategy"],
+      "confidenceLevel": "high",
+      "createdAt": "2026-06-10T12:10:00.000Z"
+    }
+  }
+]
